@@ -257,12 +257,26 @@ export type OrienteeringControl<
 > = Feature<Point, P>;
 
 /**
+ * Help that was used while looking for a control.
+ */
+export interface OrienteeringControlHelp {
+  /**
+   * When the user's own location was first shown, in milliseconds since the Unix epoch.
+   */
+  locationShown?: number;
+}
+
+/**
  * Physical orienteering control that can be visited or skipped.
  */
 export interface TouchedOrienteeringControlProperties
   extends OrienteeringControlProperties {
   visited: number;
   skipped: boolean;
+  /**
+   * Help that was used while looking for this control.
+   */
+  help?: OrienteeringControlHelp;
 }
 
 /**
